@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Items</title></head>
+  <body>
+    <h1>Items</h1>
+    <div id="list">Loading…</div>
+    <script type="module">
+      import { renderItems } from '/src/render.js';
+      const api = new URLSearchParams(location.search).get('api') ?? 'http://localhost:4100';
+      fetch(`${api}/items`)
+        .then((r) => r.json())
+        .then((data) => (document.getElementById('list').innerHTML = renderItems(data)))
+        .catch(() => (document.getElementById('list').textContent = 'The items API is not running.'));
+    </script>
+  </body>
+</html>

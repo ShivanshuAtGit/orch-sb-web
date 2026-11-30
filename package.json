@@ -1,0 +1,12 @@
+{
+  "name": "orch-sb-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tiny page that lists items from orch-sb-backend: the web half of orch's two-repo test bed.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
