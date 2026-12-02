@@ -1,16 +1,42 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8" /><title>Items</title></head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Items</title>
+    <style>
+      #filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      .pill {
+        border: 1px solid #888;
+        border-radius: 999px;
+        background: #fff;
+        color: #222;
+        padding: 6px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .pill.active { background: #333; border-color: #333; color: #fff; }
+    </style>
+  </head>
   <body>
     <h1>Items</h1>
+    <div id="filters"></div>
     <div id="list">Loading…</div>
     <script type="module">
-      import { renderItems } from '/src/render.js';
+      import { createItemsPage } from '/src/render.js';
       const api = new URLSearchParams(location.search).get('api') ?? 'http://localhost:4100';
-      fetch(`${api}/items`)
-        .then((r) => r.json())
-        .then((data) => (document.getElementById('list').innerHTML = renderItems(data)))
-        .catch(() => (document.getElementById('list').textContent = 'The items API is not running.'));
+      const filtersEl = document.getElementById('filters');
+      const page = createItemsPage({
+        api,
+        fetch: (url) => fetch(url),
+        listEl: document.getElementById('list'),
+        filtersEl,
+      });
+      filtersEl.addEventListener('click', (e) => {
+        const pill = e.target.closest('button');
+        if (pill) page.select(pill.dataset.kind ?? null);
+      });
+      page.start();
     </script>
   </body>
 </html>
